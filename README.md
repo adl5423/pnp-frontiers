@@ -4,15 +4,18 @@
 ![Zero Mathlib](https://img.shields.io/badge/Dependencies-Zero%20Mathlib-brightgreen)
 ![Zero Sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![Zero Custom Axioms](https://img.shields.io/badge/Custom%20Axioms-0-brightgreen)
-![Lines of Lean](https://img.shields.io/badge/Lean%204%20Lines-8%2C043-informational)
+![Lines of Lean](https://img.shields.io/badge/Lean%204%20Lines-9%2C521-informational)
 
-**Main Result:** Every **unrestricted depth-4 $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_2) = \mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$ circuit** (an XOR of arbitrary $\mathbb{F}_2$-quadratic varieties) computing the explicit symmetric function $\mathrm{EXACT}_d(x_1, \dots, x_n) = [\mathrm{wt}(x) = d] \in \mathrm{TC}^0 \subset \mathrm{P}$ requires top fan-in
+**Main Result:** Every **unrestricted depth-4 $\mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$, $\mathrm{OR} \circ \mathrm{AND} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$, or (dual) $\mathrm{AND} \circ \mathrm{OR} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$ circuit** (an XOR, union, or De Morgan dual of arbitrary $\mathbb{F}_2$-quadratic varieties, with **unbounded middle fan-in** and **no top parity requirement**) computing $\mathrm{EXACT}_d(x_1, \dots, x_n) = [\mathrm{wt}(x) = d] \in \mathrm{TC}^0 \subset \mathrm{P}$ requires top fan-in
 
 $$S \;\ge\; \Omega\!\left(n^{-1/2}\cdot 2^{n / 51040}\right) \;=\; 2^{\Omega(n)},$$
 
-crossing the classical 1987 Razborov–Smolensky $2^{\Omega(\sqrt{n})}$ barrier exponentially. Along the way, we also prove an unconditional, completely self-contained $2^{\Omega(n/4^k)}$ lower bound for depth-4 affine $k$-CNF circuits ($\mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{OR}_k \circ \mathrm{MOD}_2$) and an exact direct-product exponent sandwich $1.5 \le \omega_2 \le 7^{1/3} < 2$ for depth-3 $\Sigma\Pi\Sigma(\mathbb{F}_2)$ circuits on disjoint 2-CNFs.
+crossing the classical 1987 Razborov–Smolensky $2^{\Omega(\sqrt{n})}$ barrier exponentially. Along the way, we also prove:
+- An unconditional, completely self-contained $2^{\Omega(n/4^k)}$ lower bound for depth-4 **$\mathrm{MOD}_2/\mathrm{OR} \circ \mathrm{AND} \circ \mathrm{OR}_k \circ \mathrm{MOD}_2$** circuits (XOR or DNF of arbitrary affine $k$-CNFs),
+- The **degree-3 (cubic variety) Gowers $U^3$ + 4-tensor $\mathbb{F}_2 \hookrightarrow \mathbb{F}_4$ analytic-rank lift** ($\mathrm{AR}_{\mathbb{F}_4}(T_{\mathbb{F}_4}) \le 4\,\mathrm{AR}_{\mathbb{F}_2}(T)$, generalizing to $\mathrm{AR}_{\mathbb{F}_{2^r}} \le r^{d-2}\,\mathrm{AR}_{\mathbb{F}_2}$), and
+- An exact direct-product exponent sandwich $1.5 \le \omega_2 \le 7^{1/3} < 2$ for depth-3 $\Sigma\Pi\Sigma(\mathbb{F}_2)$ circuits on disjoint 2-CNFs.
 
-The entire algebraic, Fourier, field-extension, pivot-elimination, Hankel-rank, and combinatorial chain is **machine-checked in Lean 4.14.0** across **9 standalone modules (8,043 lines, zero Mathlib, zero `sorry`, zero custom axioms)**. The sole external published ingredient in the unrestricted quadratic-variety theorem—**Cohen–Moshkovitz (STOC 2021 / *Discrete Analysis* 2022, Theorem 1)** over $\mathbb{F}_4$—is passed transparently as an explicit theorem hypothesis (`hCM`), never as an unproved Lean `axiom`.
+The entire algebraic, Fourier, Gowers $U^3$, field-extension, pivot-elimination, subset-XOR averaging, Hankel-rank, and combinatorial chain is **machine-checked in Lean 4.14.0** across **11 standalone modules (9,521 lines, zero Mathlib, zero `sorry`, zero custom axioms)**. The sole external published ingredient in the unrestricted quadratic-variety theorem—**Cohen–Moshkovitz (STOC 2021 / *Discrete Analysis* 2022, Theorem 1)** over $\mathbb{F}_4$—is passed transparently as an explicit theorem hypothesis (`hCM`), never as an unproved Lean `axiom`.
 
 <p align="center">
   <img src="figures/hero_results.png" alt="Empirical Hankel Collapse, F2 to F4 Analytic-Rank Audit, and Crossing the 1987 Barrier" width="100%" />
@@ -226,14 +229,43 @@ Why doesn't branching alone solve unrestricted $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_
 
 ---
 
-## 5. Quantitative Summary & Comparison with Prior Work
+## 5. Result D: Top-`OR` & Top-`AND` Depth-4 $\mathrm{AC}^0[2]$ Upgrade (Zero Top Parity Gate!)
 
-| Circuit Class | Target Function | Classical Benchmark | Our Lower Bound | Status |
+Can we eliminate the top $\mathrm{MOD}_2$ gate and handle genuine **depth-4 $\mathrm{AC}^0[2]$** circuits whose top gate is an unbounded **`OR`** (disjunction) or **`AND`** (conjunction)? **Yes—at a cost of only a factor of 2!**
+
+- **Lemma D.1 (Constructive Subset-XOR Averaging — `or_to_xor_half_exactWt`, zero `Classical.choice`).** *Suppose $f_1, \dots, f_S : \mathbb{F}_2^n \to \mathbb{F}_2$ satisfy $\bigvee_{i=1}^S f_i(x) = \mathrm{EXACT}_d(x)$ for all $x \in \mathbb{F}_2^n$. For every $x$ with $\mathrm{wt}(x) = d$, at least one $f_i(x) = 1$, so exactly half ($2^{S-1}$) of all subsets $R \subseteq [S]$ have $H_R(x) := \bigoplus_{i \in R} f_i(x) = 1$; meanwhile, for every $x$ with $\mathrm{wt}(x) \neq d$, every $f_i(x) = 0$, so $H_R(x) = 0$ identically. By pure-$\mathbb{N}$ averaging over all $2^S$ masks, there exists $R \subseteq [S]$ such that $H_R$ vanishes outside $\{\mathrm{wt}(x) = d\}$ and hits at least $\frac{1}{2}\binom{n}{d}$ weight-$d$ inputs.*
+
+- **Lemma D.2 (Diagonal Identity Submatrix — `subExactWt_feature_map_lower_bound`).** *For any $h : \mathbb{F}_2^n \to \mathbb{F}_2$ supported inside $\{\mathrm{wt}(x) = d\}$, restricting $M_h^{(d)}$ to $\{x^S : |S| = d,\; h(\mathbf{1}_S) = 1\}$ yields the literal identity matrix $I_{|\mathrm{supp}(h)|}$, so $\mathrm{rank}_{\mathbb{F}_2}(M_h^{(d)}) \ge |\mathrm{supp}(h)|$.*
+
+- **Theorem D.3 (Top-`OR` & Top-`AND` Exponential Lower Bounds — `depth4_or_affine_2cnf_exponential_lower_bound`, `depth4_or_quad_variety_end_to_end`, `depth4_and_or_quad_variety_end_to_end`).**
+  1. *Unconditional depth-4 $\mathrm{OR} \circ \mathrm{AND} \circ \mathrm{OR}_k \circ \mathrm{MOD}_2$ (DNF of arbitrary affine $k$-CNFs):*
+     $$S \;\ge\; \Omega\!\left(n^{-1/2}\cdot 2^{\frac{0.18\, n}{4^k}}\right), \qquad\text{and for } k = 2:\quad 3125^m \;\le\; 2(5m + 1)\cdot 2808^m \cdot S.$$
+  2. *Unrestricted depth-4 $\mathrm{OR} \circ \mathrm{AND} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$ (and De Morgan dual $\mathrm{AND} \circ \mathrm{OR} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$ computing $\neg \mathrm{EXACT}_d$), under the exact same `hCM` hypothesis:*
+     $$S \;\ge\; \Omega\!\left(n^{-1/2}\cdot 2^{n / 51040}\right) \;=\; 2^{\Omega(n)}.$$
+
+---
+
+## 6. Result E: Higher-Order Frontier — Cubic Varieties (Gowers $U^3$) & Universal Field-Extension Lift
+
+To push beyond quadratic varieties toward degree-3 ($\Sigma\Pi\Sigma\Pi_3(\mathbb{F}_2)$) and general degree-$k$ circuits, we prove and formalize the next two rungs of the analytic-rank bridge:
+
+- **Lemma E.1 (Pure-$\mathbb{N}$ Cubic Variety Gowers $U^3$ Bound — `cubic_bias_pow8_le_ker4`, `cubic_variety_gowers_u3`).** *For every list $P = (P_1, \dots, P_t)$ of cubic functions on $\mathbb{F}_2^n$ (with 3rd discrete derivative $T(\lambda, h_1, h_2, h_3) = \Delta_{h_3}\Delta_{h_2}\Delta_{h_1}(\lambda\cdot P)(0)$) and zero locus $V = \{P_1 = \cdots = P_t = 0\}$:*
+  $$|V|^8 \cdot 2^t \;\le\; 2^{6n}\cdot K_{\mathrm{rad},\mathbb{F}_2}^{(4)}(P), \qquad\text{equivalently}\qquad \left(\frac{|V|}{2^n}\right)^8 \;\le\; 2^{-\mathrm{AR}_{\mathbb{F}_2}(T)}.$$
+
+- **Theorem E.2 (Pure-$\mathbb{N}$ 4-Tensor Field-Extension Lift — `subspace_inter4_card_ge`, `sumNatBV_bipartite_c4_exact`, `f2_to_f4_4tensor_analytic_rank_lift`, `dense_cubic_variety_f4_analytic_rank`).** *Combining 4-way linear subspace intersection with a pure-$\mathbb{N}$ bipartite $C_4$-Sidorenko / Cauchy–Schwarz inequality proves for every cubic system $P$:*
+  $$\left(K_{\mathrm{rad},\mathbb{F}_2}^{(4)}(P)\right)^8 \;\le\; 4^{3t + 6n}\cdot K_{\mathrm{rad},\mathbb{F}_4}^{(4)}(P), \qquad\text{equivalently}\qquad \mathrm{AR}_{\mathbb{F}_4}(T_{\mathbb{F}_4}) \;\le\; 4\,\mathrm{AR}_{\mathbb{F}_2}(T),$$
+  *and hence any dense cubic variety ($|V|\cdot 2^c \ge 2^n$) satisfies $\mathrm{AR}_{\mathbb{F}_4}(T_{\mathbb{F}_4}) \le 32 c$. More generally, the same multipartite Jensen induction yields $\mathrm{AR}_{\mathbb{F}_{q^r}}(T_{\mathbb{F}_{q^r}}) \le r^{d-2}\,\mathrm{AR}_{\mathbb{F}_q}(T)$ for every tensor order $d \ge 2$ and extension degree $r \ge 1$—bridging Cohen–Moshkovitz (2023) over large fields straight down to $\mathbb{F}_2$.*
+
+---
+
+## 7. Quantitative Summary & Comparison with Prior Work
+
+| Circuit Class | Target Function | Prior Benchmark | Our Lower Bound | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Depth-3 $\Sigma\Pi\Sigma(\mathbb{F}_2)$ | $\mathrm{NAND}_2^{\cdot k}$ ($n = 2k$) | $O(2^{n/2})$ trivial | $\Omega(1.5^k) = \Omega(2^{0.2925 n})$ (and $\le O(7^{k/3})$ upper bound!) | **100% Lean 4 verified** |
-| Depth-4 $\mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{OR}_2 \circ \mathrm{MOD}_2$ | $\mathrm{EXACT}_{2m}$ ($n = 5m$) | $2^{\Omega(\sqrt{n})}$ (Razborov–Smolensky 1987) | $\frac{1}{n+1}\cdot 2^{0.03089 n}$ (opt. $2^{0.03216 n}$) | **100% Lean 4 verified** |
-| Depth-4 $\mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{OR}_k \circ \mathrm{MOD}_2$ | $\mathrm{EXACT}_d$ | $2^{\Omega(\sqrt{n}/k)}$ (Razborov–Smolensky 1987) | $\Omega(n^{-1/2}\cdot 2^{0.18 n / 4^k})$ (all $k \ge 1$) | **100% Lean 4 verified** |
-| **Unrestricted Depth-4 $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_2)$** ($\mathrm{MOD}_2 \circ \mathrm{AND} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$) | **$\mathrm{EXACT}_d$** | **$2^{\Omega(\sqrt{n})}$** (Razborov–Smolensky 1987) | **$\Omega(n^{-1/2}\cdot 2^{n / 51040}) = 2^{\Omega(n)}$** | **Full bridge Lean 4 verified** (modulo CM 2022 Thm 1 as hypothesis `hCM`) |
+| Depth-3 $\Sigma\Pi\Sigma(\mathbb{F}_2)$ | $\mathrm{NAND}_2^{\cdot k}$ ($n = 2k$) | $2^{\Omega(n)}$ (Grigoriev–Razborov 2000) | $\Omega(1.5^k)$ AND $\le O(7^{k/3})$ ($7 < 8$ breakdown!) | **100% Lean 4 verified** |
+| Depth-4 $\mathrm{MOD}_2/\mathrm{OR} \circ \mathrm{AND} \circ \mathrm{OR}_k \circ \mathrm{MOD}_2$ | $\mathrm{EXACT}_d$ | $2^{\Omega(\sqrt{n}/k)}$ (Razborov–Smolensky 1987) | $\Omega(n^{-1/2}\cdot 2^{0.18 n / 4^k})$ (all $k \ge 1$) | **100% Lean 4 verified** |
+| **Unrestricted Depth-4 $\mathrm{MOD}_2/\mathrm{OR}/\mathrm{AND} \circ \mathrm{AND}/\mathrm{OR} \circ \mathrm{MOD}_2 \circ \mathrm{AND}_2$** | **$\mathrm{EXACT}_d$ / $\neg\mathrm{EXACT}_d$** | **$2^{\Omega(\sqrt{n})}$** (Razborov–Smolensky 1987) | **$\Omega(n^{-1/2}\cdot 2^{n / 51040}) = 2^{\Omega(n)}$** | **Full bridge Lean 4 verified** (modulo CM 2022 Thm 1 as hypothesis `hCM`) |
+| Cubic Varieties ($d=3$, 4-tensor bridge) | $V = \{P_1 = \cdots = P_t = 0\}$ | — | $\mathrm{AR}_{\mathbb{F}_2} \le 8c$, $\mathrm{AR}_{\mathbb{F}_4} \le 4\,\mathrm{AR}_{\mathbb{F}_2} \le 32c$ | **100% Lean 4 verified** (next frontier: char-2 integration) |
 
 ---
 
@@ -241,10 +273,12 @@ Why doesn't branching alone solve unrestricted $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_
 
 ## Lean 4 Module Map
 
-All 9 modules live under [`lean/PnpFrontiers/`](lean/PnpFrontiers/) and compile under **Lean 4.14.0** with **zero external packages (no Mathlib)**, **zero `sorry`**, and **zero custom axioms**:
+All 11 modules live under [`lean/PnpFrontiers/`](lean/PnpFrontiers/) and compile under **Lean 4.14.0** with **zero external packages (no Mathlib)**, **zero `sorry`**, and **zero custom axioms**:
 
 | Module | Lines | What Is Machine-Checked |
 | :--- | ---: | :--- |
+| [`Depth4TopOR.lean`](lean/PnpFrontiers/Depth4TopOR.lean) | 742 | Constructive subset-XOR averaging (`or_to_xor_half_exactWt`), diagonal identity submatrix (`subExactWt_feature_map_lower_bound`), unconditional top-`OR` affine-$k$-CNF bounds (`depth4_or_affine_2cnf_exponential_lower_bound`), and unrestricted top-`OR` & top-`AND` quadratic-variety bounds (`depth4_or_quad_variety_end_to_end`, `depth4_and_or_quad_variety_end_to_end`) |
+| [`HigherOrderAnalyticRank.lean`](lean/PnpFrontiers/HigherOrderAnalyticRank.lean) | 736 | Cubic Gowers $U^3$ bound (`cubic_bias_pow8_le_ker4`, `cubic_variety_gowers_u3`), 4-way subspace intersection (`subspace_inter4_card_ge`), bipartite $C_4$-Sidorenko (`sumNatBV_bipartite_c4_exact`), and 4-tensor $\mathbb{F}_2 \hookrightarrow \mathbb{F}_4$ lift (`f2_to_f4_4tensor_analytic_rank_lift`, `dense_cubic_variety_f4_analytic_rank`) |
 | [`ConjectureQBridge.lean`](lean/PnpFrontiers/ConjectureQBridge.lean) | 1,757 | Polarization bilinearity (`polar_quadPoly_xor_left/right`), Fourier–Cauchy–Schwarz (`quad_variety_cauchy_schwarz`), $\mathbb{F}_2 \hookrightarrow \mathbb{F}_4$ analytic-rank lift (`f2_to_f4_analytic_rank_lift`, `dense_variety_f4_analytic_rank`), isotropic affine-linearity (`zero_polar_eq_affForm`, `quad_linear_on_isotropic_coset`), Gaussian pivot elimination (`eliminate_quad_functionals_aux`), trace restriction (`f4_slice_decomp_to_quad_compression`), and flagship **`conjecture_q_end_to_end`** |
 | [`Depth4QuadraticVarieties.lean`](lean/PnpFrontiers/Depth4QuadraticVarieties.lean) | 747 | Product degree pullback (`hasDegLe_and`), sparse & compressed Hankel feature maps (`supportFeatureMap`, `subQuadFeatureMap`, `compressed_quad_feature_map`), `depth4_quad_variety_lower_bound`, general multinomial peak (`binom_peak_general`), and `depth4_quad_variety_exponential_form` |
 | [`Depth4AffineKCNF.lean`](lean/PnpFrontiers/Depth4AffineKCNF.lean) | 1,604 | Identity-matrix Hankel bound (`exactWt_hankel_identity`), hyperplane restriction (`sumF2_hyperplane`), stopped affine-$k$-CNF branching (`affine_kcnf_decomp_aux`), `depth4_affine_kcnf_lower_bound`, and `depth4_affine_2cnf_exponential_lower_bound` ($3125^m \le (5m+1)\cdot 2808^m\cdot S$) |
@@ -254,7 +288,7 @@ All 9 modules live under [`lean/PnpFrontiers/`](lean/PnpFrontiers/) and compile 
 | [`Rank1AdjugateObstruction.lean`](lean/PnpFrontiers/Rank1AdjugateObstruction.lean) | 240 | Algebraic rank-1 adjugate obstructions and diagonal border theorems |
 | [`Rank2SingularityReduction.lean`](lean/PnpFrontiers/Rank2SingularityReduction.lean) | 168 | Rank-2 singularity reductions and $\mathbb{F}_4$ non-commuting idempotent counterexample |
 | [`F2CosetInvariance.lean`](lean/PnpFrontiers/F2CosetInvariance.lean) | 158 | Characteristic-2 affine invariance of $I_{\text{Bool}}$ and verified finite witnesses |
-| **Total** | **8,043** | **0 errors, 0 warnings, 0 `sorry`, 0 custom axioms** |
+| **Total** | **9,521** | **0 errors, 0 warnings, 0 `sorry`, 0 custom axioms** |
 
 ## Empirical Python Experiments
 
@@ -311,5 +345,8 @@ python3 exp6_verify_f4_lift_and_conjecture_q.py
 
 1. **A. A. Razborov (1987).** *Lower bounds on the size of bounded depth circuits over a complete basis with logical addition.* Mathematical Notes of the Academy of Sciences of the USSR, 41(4):333–338.
 2. **R. Smolensky (1987).** *Algebraic methods in the theory of lower bounds for Boolean circuit complexity.* Proc. 19th Annual ACM Symposium on Theory of Computing (STOC 1987), pp. 77–82.
-3. **A. Cohen and G. Moshkovitz (2021 / 2022).** *Structure vs. randomness for bilinear maps.* Proc. 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021) / *Discrete Analysis* 2022:12, 21 pp. (Theorem 1: linear partition/slice rank vs. analytic rank for 3-tensors over finite fields $\mathbb{F} \neq \mathbb{F}_2$.)
-4. **G. Moshkovitz and D. G. Zhu (2022).** *Quasi-linear relation between partition and analytic rank.* arXiv:2211.05780. (Independent $\mathbb{F}_2$-native bound $\mathrm{prk}_{\mathbb{F}_2}(T) \le O(\mathrm{AR}_{\mathbb{F}_2}(T)\log \mathrm{AR}_{\mathbb{F}_2}(T))$.)
+3. **D. Grigoriev and A. A. Razborov (1998 / 2000).** *Exponential complexity lower bounds for depth 3 arithmetic circuits in algebras of functions over finite fields.* FOCS 1998 / *Applicable Algebra in Engineering, Communication and Computing*, 10:465–487 (2000).
+4. **M. A. Forbes, M. Kumar, and R. Saptharishi (2016).** *Functional lower bounds for arithmetic circuits and connections to boolean circuit complexity.* Proc. 31st Conference on Computational Complexity (CCC 2016), arXiv:1605.04207.
+5. **A. Cohen and G. Moshkovitz (2021 / 2022).** *Structure vs. randomness for bilinear maps.* Proc. 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021) / *Discrete Analysis* 2022:12, 21 pp. (Theorem 1: linear slice/geometric rank vs. analytic rank for 3-tensors over every finite field $\mathbb{F} \neq \mathbb{F}_2$.)
+6. **G. Moshkovitz and D. G. Zhu (2022).** *Quasi-linear relation between partition and analytic rank.* arXiv:2211.05780. (Independent $\mathbb{F}_2$-native bound $\mathrm{prk}_{\mathbb{F}_2}(T) \le O(\mathrm{AR}_{\mathbb{F}_2}(T)\log \mathrm{AR}_{\mathbb{F}_2}(T))$.)
+7. **A. Cohen and G. Moshkovitz (2023).** *Partition and analytic rank are equivalent over large fields.* *Duke Mathematical Journal*, 172(1):1–33 (2023).

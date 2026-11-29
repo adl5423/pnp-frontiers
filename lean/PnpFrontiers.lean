@@ -7,3 +7,5 @@ import PnpFrontiers.HankelExponentialLowerBound
 import PnpFrontiers.Depth4AffineKCNF
 import PnpFrontiers.Depth4QuadraticVarieties
 import PnpFrontiers.ConjectureQBridge
+import PnpFrontiers.Depth4TopOR
+import PnpFrontiers.HigherOrderAnalyticRank
