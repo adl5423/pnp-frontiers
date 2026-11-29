@@ -1,0 +1,381 @@
+{
+  "part_1a": {
+    "num_subspaces_n3": 51,
+    "phi_bar_histogram": {
+      "0": 1,
+      "1": 51,
+      "2": 204
+    },
+    "num_orbits": 10,
+    "orbits": [
+      {
+        "rep_tt": 0,
+        "rep_anf": "0",
+        "orbit_size": 1,
+        "phi_bar": 0,
+        "phi_formal_deg3": 0,
+        "phi_formal_deg4": 0,
+        "strict_drop": false,
+        "coset_witness_C": "0",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 0,
+        "deriv_dim_P_hasse": 0,
+        "deriv_dim_C_ord": 0,
+        "deriv_dim_C_hasse": 0
+      },
+      {
+        "rep_tt": 128,
+        "rep_anf": "x1*x2*x3",
+        "orbit_size": 8,
+        "phi_bar": 1,
+        "phi_formal_deg3": 1,
+        "phi_formal_deg4": 1,
+        "strict_drop": false,
+        "coset_witness_C": "x1*x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 8,
+        "deriv_dim_P_hasse": 8,
+        "deriv_dim_C_ord": 8,
+        "deriv_dim_C_hasse": 8
+      },
+      {
+        "rep_tt": 136,
+        "rep_anf": "x1*x2",
+        "orbit_size": 28,
+        "phi_bar": 1,
+        "phi_formal_deg3": 1,
+        "phi_formal_deg4": 1,
+        "strict_drop": false,
+        "coset_witness_C": "x1*x2",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 4,
+        "deriv_dim_P_hasse": 4,
+        "deriv_dim_C_ord": 4,
+        "deriv_dim_C_hasse": 4
+      },
+      {
+        "rep_tt": 170,
+        "rep_anf": "x1",
+        "orbit_size": 14,
+        "phi_bar": 1,
+        "phi_formal_deg3": 1,
+        "phi_formal_deg4": 1,
+        "strict_drop": false,
+        "coset_witness_C": "x1",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 2,
+        "deriv_dim_P_hasse": 2,
+        "deriv_dim_C_ord": 2,
+        "deriv_dim_C_hasse": 2
+      },
+      {
+        "rep_tt": 255,
+        "rep_anf": "1",
+        "orbit_size": 1,
+        "phi_bar": 1,
+        "phi_formal_deg3": 1,
+        "phi_formal_deg4": 1,
+        "strict_drop": false,
+        "coset_witness_C": "1",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 1,
+        "deriv_dim_P_hasse": 1,
+        "deriv_dim_C_ord": 1,
+        "deriv_dim_C_hasse": 1
+      },
+      {
+        "rep_tt": 42,
+        "rep_anf": "x1 + x1*x2*x3",
+        "orbit_size": 56,
+        "phi_bar": 2,
+        "phi_formal_deg3": 2,
+        "phi_formal_deg4": 2,
+        "strict_drop": false,
+        "coset_witness_C": "x1 + x1*x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 8,
+        "deriv_dim_P_hasse": 8,
+        "deriv_dim_C_ord": 8,
+        "deriv_dim_C_hasse": 8
+      },
+      {
+        "rep_tt": 63,
+        "rep_anf": "1 + x2*x3",
+        "orbit_size": 28,
+        "phi_bar": 2,
+        "phi_formal_deg3": 2,
+        "phi_formal_deg4": 2,
+        "strict_drop": false,
+        "coset_witness_C": "1 + x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 4,
+        "deriv_dim_P_hasse": 4,
+        "deriv_dim_C_ord": 4,
+        "deriv_dim_C_hasse": 4
+      },
+      {
+        "rep_tt": 106,
+        "rep_anf": "x1 + x2*x3",
+        "orbit_size": 56,
+        "phi_bar": 2,
+        "phi_formal_deg3": 2,
+        "phi_formal_deg4": 2,
+        "strict_drop": false,
+        "coset_witness_C": "x1 + x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 4,
+        "deriv_dim_P_hasse": 4,
+        "deriv_dim_C_ord": 4,
+        "deriv_dim_C_hasse": 4
+      },
+      {
+        "rep_tt": 127,
+        "rep_anf": "1 + x1*x2*x3",
+        "orbit_size": 8,
+        "phi_bar": 2,
+        "phi_formal_deg3": 2,
+        "phi_formal_deg4": 2,
+        "strict_drop": false,
+        "coset_witness_C": "1 + x1*x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 8,
+        "deriv_dim_P_hasse": 8,
+        "deriv_dim_C_ord": 8,
+        "deriv_dim_C_hasse": 8
+      },
+      {
+        "rep_tt": 143,
+        "rep_anf": "1 + x3 + x1*x2*x3",
+        "orbit_size": 56,
+        "phi_bar": 2,
+        "phi_formal_deg3": 2,
+        "phi_formal_deg4": 2,
+        "strict_drop": false,
+        "coset_witness_C": "1 + x3 + x1*x2*x3",
+        "coset_diff_C_minus_P": "0",
+        "deriv_dim_P_ord": 8,
+        "deriv_dim_P_hasse": 8,
+        "deriv_dim_C_ord": 8,
+        "deriv_dim_C_hasse": 8
+      }
+    ]
+  },
+  "part_1b": {
+    "num_subspaces_n4": 307,
+    "phi_bar_4_histogram": {
+      "0": 1,
+      "1": 307,
+      "2": 16284,
+      "3": 41776,
+      "4": 7168
+    },
+    "multiplicativity_strict_drops_count": 0,
+    "multiplicativity_strict_drops": [],
+    "additivity_strict_drops_count": 121,
+    "additivity_const_free_drops_count": 16,
+    "additivity_const_free_drops": [
+      {
+        "P_anf": "x1 + x2",
+        "Q_anf": "y1 + y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2",
+        "Q_anf": "y1",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2",
+        "Q_anf": "y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2",
+        "Q_anf": "y1 + y2 + y1*y2",
+        "phi_P": 1,
+        "phi_Q": 2,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1",
+        "Q_anf": "y1 + y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1",
+        "Q_anf": "y1",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1",
+        "Q_anf": "y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1",
+        "Q_anf": "y1 + y2 + y1*y2",
+        "phi_P": 1,
+        "phi_Q": 2,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x2",
+        "Q_anf": "y1 + y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x2",
+        "Q_anf": "y1",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x2",
+        "Q_anf": "y2",
+        "phi_P": 1,
+        "phi_Q": 1,
+        "sum_expected": 2,
+        "phi_P_xor_Q": 1,
+        "const_free": true
+      },
+      {
+        "P_anf": "x2",
+        "Q_anf": "y1 + y2 + y1*y2",
+        "phi_P": 1,
+        "phi_Q": 2,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2 + x1*x2",
+        "Q_anf": "y1 + y2",
+        "phi_P": 2,
+        "phi_Q": 1,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2 + x1*x2",
+        "Q_anf": "y1",
+        "phi_P": 2,
+        "phi_Q": 1,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2 + x1*x2",
+        "Q_anf": "y2",
+        "phi_P": 2,
+        "phi_Q": 1,
+        "sum_expected": 3,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      },
+      {
+        "P_anf": "x1 + x2 + x1*x2",
+        "Q_anf": "y1 + y2 + y1*y2",
+        "phi_P": 2,
+        "phi_Q": 2,
+        "sum_expected": 4,
+        "phi_P_xor_Q": 2,
+        "const_free": true
+      }
+    ],
+    "benchmarks": {
+      "Bent_4 (x1*x2 + x3*x4)": {
+        "tt": 30856,
+        "anf": "x1*x2 + x3*x4",
+        "phi_bar": 2,
+        "witness_subspaces_anf": [
+          "x4 + x1*x4 + x2*x4 + x3*x4",
+          "x4 + x1*x2 + x1*x4 + x2*x4"
+        ]
+      },
+      "AND_4 (x1*x2*x3*x4)": {
+        "tt": 32768,
+        "anf": "x1*x2*x3*x4",
+        "phi_bar": 1,
+        "witness_subspaces_anf": [
+          "x1*x2*x3*x4"
+        ]
+      },
+      "OR_4 (1 + (1+x1)(1+x2)(1+x3)(1+x4))": {
+        "tt": 65534,
+        "anf": "x1 + x2 + x3 + x4 + x1*x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x3*x4 + x1*x2*x3 + x1*x2*x4 + x1*x3*x4 + x2*x3*x4 + x1*x2*x3*x4",
+        "phi_bar": 2,
+        "witness_subspaces_anf": [
+          "1",
+          "1 + x1 + x2 + x3 + x4 + x1*x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x3*x4 + x1*x2*x3 + x1*x2*x4 + x1*x3*x4 + x2*x3*x4 + x1*x2*x3*x4"
+        ]
+      },
+      "MAJ_3(x1,x2,x3)*x4": {
+        "tt": 59392,
+        "anf": "x1*x2*x4 + x1*x3*x4 + x2*x3*x4",
+        "phi_bar": 2,
+        "witness_subspaces_anf": [
+          "x3*x4",
+          "x3*x4 + x1*x2*x4 + x1*x3*x4 + x2*x3*x4"
+        ]
+      },
+      "SYM_2^4 (sum_{i<j} x_i x_j)": {
+        "tt": 32488,
+        "anf": "x1*x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x3*x4",
+        "phi_bar": 3,
+        "witness_subspaces_anf": [
+          "x1 + x2",
+          "1 + x1 + x2 + x3 + x4 + x1*x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4",
+          "1 + x3 + x4 + x3*x4"
+        ]
+      },
+      "Max_phi_bar (4) example": {
+        "tt": 1911,
+        "anf": "1 + x1*x2 + x3*x4 + x1*x2*x3*x4",
+        "phi_bar": 4,
+        "witness_subspaces_anf": [
+          "x1*x3 + x2*x3 + x1*x4 + x2*x4",
+          "x3 + x4 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x1*x2*x3 + x1*x2*x4",
+          "x1 + x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x1*x3*x4 + x2*x3*x4",
+          "1 + x1 + x2 + x3 + x4 + x1*x2 + x1*x3 + x2*x3 + x1*x4 + x2*x4 + x3*x4 + x1*x2*x3 + x1*x2*x4 + x1*x3*x4 + x2*x3*x4 + x1*x2*x3*x4"
+        ]
+      }
+    }
+  }
+}

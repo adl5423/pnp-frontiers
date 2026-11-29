@@ -1,0 +1,202 @@
+{
+  "n8_d2": {
+    "n": 8,
+    "d": 2,
+    "D": 37,
+    "by_t": {
+      "2": {
+        "expected_supp": 64,
+        "champ_rank": 26,
+        "champ_supp": 52,
+        "champ_min_srank": 3,
+        "champ_jac_hist": {
+          "1": 2,
+          "2": 50
+        },
+        "dense_h2_supp": 112,
+        "dense_h2_rank": 6,
+        "dense_h2_jac_hist": {
+          "0": 8,
+          "1": 24,
+          "2": 80
+        },
+        "dense_h2_low_supp": 32,
+        "dense_h2_low_rk": 6,
+        "dense_h2_high_supp": 80,
+        "dense_h2_high_rk": 0
+      },
+      "3": {
+        "expected_supp": 32,
+        "champ_rank": 34,
+        "champ_supp": 40,
+        "champ_min_srank": 3,
+        "champ_jac_hist": {
+          "2": 1,
+          "3": 39
+        },
+        "dense_h2_supp": 88,
+        "dense_h2_rank": 18,
+        "dense_h2_jac_hist": {
+          "0": 1,
+          "1": 21,
+          "2": 42,
+          "3": 24
+        },
+        "dense_h2_low_supp": 64,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 24,
+        "dense_h2_high_rk": 18
+      },
+      "4": {
+        "expected_supp": 16,
+        "champ_rank": 32,
+        "champ_supp": 34,
+        "champ_min_srank": 3,
+        "champ_jac_hist": {
+          "3": 3,
+          "4": 31
+        },
+        "dense_h2_supp": 76,
+        "dense_h2_rank": 12,
+        "dense_h2_jac_hist": {
+          "0": 2,
+          "1": 6,
+          "2": 56,
+          "4": 12
+        },
+        "dense_h2_low_supp": 64,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 12,
+        "dense_h2_high_rk": 12
+      }
+    }
+  },
+  "n10_d3": {
+    "n": 10,
+    "d": 3,
+    "D": 176,
+    "by_t": {
+      "2": {
+        "expected_supp": 256,
+        "champ_rank": 100,
+        "champ_supp": 248,
+        "champ_min_srank": 4,
+        "champ_jac_hist": {
+          "1": 2,
+          "2": 246
+        },
+        "dense_h2_supp": 448,
+        "dense_h2_rank": 32,
+        "dense_h2_jac_hist": {
+          "0": 16,
+          "1": 144,
+          "2": 288
+        },
+        "dense_h2_low_supp": 160,
+        "dense_h2_low_rk": 32,
+        "dense_h2_high_supp": 288,
+        "dense_h2_high_rk": 0
+      },
+      "3": {
+        "expected_supp": 128,
+        "champ_rank": 142,
+        "champ_supp": 152,
+        "champ_min_srank": 3,
+        "champ_jac_hist": {
+          "0": 1,
+          "2": 5,
+          "3": 146
+        },
+        "dense_h2_supp": 352,
+        "dense_h2_rank": 54,
+        "dense_h2_jac_hist": {
+          "0": 4,
+          "1": 84,
+          "2": 168,
+          "3": 96
+        },
+        "dense_h2_low_supp": 256,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 96,
+        "dense_h2_high_rk": 54
+      },
+      "4": {
+        "expected_supp": 64,
+        "champ_rank": 126,
+        "champ_supp": 160,
+        "champ_min_srank": 0,
+        "champ_jac_hist": {
+          "0": 1,
+          "1": 2,
+          "2": 18,
+          "3": 139
+        },
+        "dense_h2_supp": 304,
+        "dense_h2_rank": 42,
+        "dense_h2_jac_hist": {
+          "0": 2,
+          "1": 42,
+          "2": 212,
+          "4": 48
+        },
+        "dense_h2_low_supp": 256,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 48,
+        "dense_h2_high_rk": 42
+      }
+    }
+  },
+  "n12_d4": {
+    "n": 12,
+    "d": 4,
+    "D": 794,
+    "by_t": {
+      "3": {
+        "expected_supp": 512,
+        "champ_rank": 550,
+        "champ_supp": 584,
+        "champ_min_srank": 5,
+        "champ_jac_hist": {
+          "3": 584
+        },
+        "dense_h2_supp": 1408,
+        "dense_h2_rank": 182,
+        "dense_h2_jac_hist": {
+          "0": 16,
+          "1": 336,
+          "2": 672,
+          "3": 384
+        },
+        "dense_h2_low_supp": 1024,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 384,
+        "dense_h2_high_rk": 182
+      },
+      "4": {
+        "expected_supp": 256,
+        "champ_rank": 412,
+        "champ_supp": 476,
+        "champ_min_srank": 2,
+        "champ_jac_hist": {
+          "0": 1,
+          "1": 2,
+          "2": 13,
+          "3": 93,
+          "4": 367
+        },
+        "dense_h2_supp": 1216,
+        "dense_h2_rank": 150,
+        "dense_h2_jac_hist": {
+          "0": 4,
+          "1": 180,
+          "2": 840,
+          "4": 192
+        },
+        "dense_h2_low_supp": 1024,
+        "dense_h2_low_rk": 0,
+        "dense_h2_high_supp": 192,
+        "dense_h2_high_rk": 150
+      }
+    }
+  }
+}

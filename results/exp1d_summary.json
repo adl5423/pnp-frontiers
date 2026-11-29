@@ -1,0 +1,67 @@
+{
+  "formal_vs_coset": {
+    "n3_subspaces_phi_formal_ge2": 4,
+    "n3_examples": [
+      [
+        24,
+        "x3 + x1*x2 + x1*x3 + x2*x3",
+        2
+      ],
+      [
+        36,
+        "x2 + x1*x2 + x1*x3 + x2*x3",
+        2
+      ],
+      [
+        66,
+        "x1 + x1*x2 + x1*x3 + x2*x3",
+        2
+      ],
+      [
+        129,
+        "1 + x1 + x2 + x3 + x1*x2 + x1*x3 + x2*x3",
+        2
+      ]
+    ],
+    "n4_deg_le3_tested": 291,
+    "n4_phi_formal_deg3_eq2": 80,
+    "n4_phi_formal_deg3_ge3": 0,
+    "n4_ge3_examples": []
+  },
+  "quotients": {
+    "mod_lin_sum_drops": 80,
+    "mod_lin_prod_super_all": 147,
+    "mod_lin_prod_super_pos": 72,
+    "mod_lin_pos_example": [
+      "1 + x1 + x2 + x1*x2",
+      "1 + y1*y2",
+      1,
+      1,
+      2
+    ],
+    "mod_aff_prod_super_pos_out_of_64": 48,
+    "mod_aff_pos_examples": [
+      [
+        "1 + x1 + x2 + x1*x2",
+        "1 + y1*y2",
+        1,
+        1,
+        2
+      ],
+      [
+        "1 + x1 + x2 + x1*x2",
+        "1 + y2 + y1*y2",
+        1,
+        1,
+        2
+      ],
+      [
+        "1 + x1 + x2 + x1*x2",
+        "1 + y1 + y1*y2",
+        1,
+        1,
+        2
+      ]
+    ]
+  }
+}
