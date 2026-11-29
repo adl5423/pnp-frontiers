@@ -18,7 +18,7 @@ The entire algebraic, Fourier, field-extension, pivot-elimination, Hankel-rank, 
 
 ## Table of Contents
 
-1. [Part I — Plain-English Explanation (Zero Math Required)](#part-i--plain-english-explanation-zero-math-required)
+1. [Part I — Introduction](#part-i--introduction)
 2. [Part II — Mathematical Derivation & Results Sheet (Definitions, Lemmas & Theorems)](#part-ii--mathematical-derivation--results-sheet-definitions-lemmas--theorems)
    - [1. Preliminaries & Core Definitions](#1-preliminaries--core-definitions)
    - [2. Result A: Depth-3 $\Sigma\Pi\Sigma(\mathbb{F}_2)$ Direct-Product Sandwich](#2-result-a-depth-3-sigmapisigmamathbbf_2-direct-product-sandwich)
@@ -34,7 +34,7 @@ The entire algebraic, Fourier, field-extension, pivot-elimination, Hankel-rank, 
 
 ---
 
-# Part I — Plain-English Explanation (Zero Math Required)
+# Part I — Introduction
 
 ### The Big Picture: Why Are Some Jobs Impossible to Shortcut?
 Imagine a giant wall covered with **$n$ light switches** (say, 10,000 switches), each either ON or OFF.
