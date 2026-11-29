@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#bg2)"/>
+
+
+  <text x="80" y="90" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="46" font-weight="800">
+    Proof Architecture: How the 4-Color Shadow Trick Forces 2<tspan baseline-shift="super" font-size="28">Ω(n)</tspan> Circuits
+  </text>
+  <text x="80" y="135" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="23">
+    Every green box is 100% machine-checked in Lean 4 (0 sorry, 0 custom axioms); the single blue box is the published Cohen–Moshkovitz (2022) hypothesis.
+  </text>
+
+  <rect x="80" y="190" width="620" height="185" rx="18" fill="#111827" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="102" y="208" width="314" height="32" rx="16" fill="#1e293b"/>
+  <text x="258.8" y="229" fill="#e2e8f0" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">INPUT CIRCUIT  •  DEPTH 4</text>
+  <text x="102" y="278" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">Any Quadratic Variety V in Circuit</text>
+  <text x="102" y="315" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">V = { Q₁(x) = ... = Qₜ(x) = 0 } ⊆ F₂ⁿ</text>
+  <text x="102" y="348" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">Split every gate V into Sparse (|V| ≤ 2^(n-c)) vs. Dense (|V| &gt; 2^(n-c))</text>
+  <rect x="820" y="190" width="700" height="185" rx="18" fill="#111827" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="842" y="208" width="452" height="32" rx="16" fill="#064e3b"/>
+  <text x="1067.8" y="229" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">LEAN 4 VERIFIED  •  supportFeatureMap</text>
+  <text x="842" y="278" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">Case 1: Sparse Variety (|V| ≤ 2^(n-c))</text>
+  <text x="842" y="315" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">rank_F₂(M_V^(d)) ≤ |V| ≤ 2^(n - c)</text>
+  <text x="842" y="348" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">A tiny stamp covers too few switches to hold much X-ray complexity</text>
+  <line x1="700" y1="282" x2="808" y2="282" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <text x="754" y="266" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">Sparse</text>
+  <path d="M 390 375 L 390 448" fill="none" stroke="#38bdf8" stroke-width="4" marker-end="url(#arrowCyan)"/>
+  <text x="406" y="422" fill="#7dd3fc" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700">Dense: |V| &gt; 2^(n-c)</text>
+  <rect x="80" y="460" width="680" height="195" rx="18" fill="#111827" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="102" y="478" width="566" height="32" rx="16" fill="#064e3b"/>
+  <text x="385.2" y="499" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">LEAN 4 VERIFIED  •  quad_variety_cauchy_schwarz</text>
+  <text x="102" y="548" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">1. Fourier + Cauchy–Schwarz (F₂)</text>
+  <text x="102" y="585" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">|V|² · 2ᵗ ≤ 2ⁿ · K_rad,F₂  ⇒  AR_F₂(T) &lt; 2c</text>
+  <text x="102" y="618" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">A big stamp must have low analytic rank on its polarization 3-tensor T</text>
+  <rect x="860" y="460" width="680" height="195" rx="18" fill="#111827" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="882" y="478" width="566" height="32" rx="16" fill="#064e3b"/>
+  <text x="1165.2" y="499" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">LEAN 4 VERIFIED  •  f2_to_f4_analytic_rank_lift</text>
+  <text x="882" y="548" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">2. 4-Color Field Lift (F₂ ↪ F₄)</text>
+  <text x="882" y="585" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">(K_rad,F₂)⁴ ≤ 4^(t+n) · K_rad,F₄  ⇒  AR_F₄ &lt; 4c</text>
+  <text x="882" y="618" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">Temporarily lift 2-state switches to 4-state colors; rank at most doubles</text>
+  <rect x="1640" y="460" width="680" height="195" rx="18" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="1662" y="478" width="498" height="32" rx="16" fill="#0c4a6e"/>
+  <text x="1910.8" y="499" fill="#7dd3fc" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">EXTERNAL HYPOTHESIS hCM  •  CM 2022 Thm 1</text>
+  <text x="1662" y="548" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">3. Cohen–Moshkovitz over F₄ ≠ F₂</text>
+  <text x="1662" y="585" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">SR_F₄(T_F₄) ≤ 8.13 · AR_F₄(T_F₄) &lt; 33c</text>
+  <text x="1662" y="618" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">Low analytic rank forces a tiny F₄ slice-rank decomposition (r₁+m₁+m₂ ≤ 33c)</text>
+  <line x1="760" y1="558" x2="848" y2="558" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <line x1="1540" y1="558" x2="1628" y2="558" stroke="#38bdf8" stroke-width="4" marker-end="url(#arrowCyan)"/>
+  <rect x="1260" y="735" width="1060" height="185" rx="18" fill="#111827" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="1282" y="753" width="658" height="32" rx="16" fill="#064e3b"/>
+  <text x="1611.2" y="774" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">LEAN 4 VERIFIED  •  f4_slice_decomp_to_quad_compression</text>
+  <text x="1282" y="823" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">4. Trace Restriction back to F₂ + Gaussian Pivot Elimination</text>
+  <text x="1282" y="860" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">M ≤ 2^(2(m₁+m₂)) affine cosets  +  r′ ≤ 2r₁ leftover quadratics  (M·2^(2r′) ≤ 2^(132c))</text>
+  <text x="1282" y="893" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">Project back from 4-color world: every big stamp collapses to flat stencils + few leftover rules</text>
+  <rect x="80" y="735" width="1060" height="185" rx="18" fill="#111827" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="102" y="753" width="866" height="32" rx="16" fill="#064e3b"/>
+  <text x="534.8" y="774" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">LEAN 4 VERIFIED  •  compressed_quad_feature_map + exactWt_hankel_identity</text>
+  <text x="102" y="823" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700">5. Dual Hankel Feature Cap vs. EXACT_d Identity-Matrix Target</text>
+  <text x="102" y="860" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="19">rank_F₂(M_V^(d)) ≤ max(2^(n-c), 2^(2d+132c))  vs.  rank(M_EXACT_d^(d)) ≥ C(n, d)</text>
+  <text x="102" y="893" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19">Flat stencils + few quadratics are nearly blind to EXACT_d (whose Hankel matrix is the identity!)</text>
+  <path d="M 1980 655 L 1980 723" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <line x1="1260" y1="828" x2="1152" y2="828" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <path d="M 1520 282 L 2360 282 L 2360 1055 L 2332 1055" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arrowGreen)"/>
+  <text x="1940" y="266" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">Sparse Cap (2^(n-c)) merges into final bound</text>
+  <rect x="80" y="975" width="2240" height="155" rx="20" fill="#0c1f2e" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M 610 920 L 610 963" fill="none" stroke="#f59e0b" stroke-width="4.5" marker-end="url(#arrowAmber)"/>
+  <rect x="112" y="998" width="465" height="34" rx="17" fill="#064e3b"/>
+  <text x="344" y="1021" fill="#6ee7b7" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">GRAND FINALE  •  conjecture_q_end_to_end</text>
+  <text x="112" y="1076" fill="#f8fafc" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="800">Top Fan-In  S  ≥  Ω( n<tspan baseline-shift="super" font-size="22">-1/2</tspan> · 2<tspan baseline-shift="super" font-size="22">n / 51,040</tspan> )  =  2<tspan baseline-shift="super" font-size="22">Ω(n)</tspan></text>
+  <text x="112" y="1112" fill="#94a3b8" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="20">Balanced at d = ⌊0.497394 n⌋, c = ⌊0.000039 n⌋  •  Pure-Nat Lean 4 verified for all m &gt; 0  •  github.com/adl5423/pnp-frontiers</text>
+  <rect x="1675" y="1005" width="610" height="96" rx="14" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="1980" y="1044" fill="#fbbf24" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="21" font-weight="700" text-anchor="middle">9 Lean 4 Modules  •  8,043 Lines</text>
+  <text x="1980" y="1080" fill="#cbd5e1" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="17" text-anchor="middle">[propext, Classical.choice, Quot.sound] only</text>
+</svg>

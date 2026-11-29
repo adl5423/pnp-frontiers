@@ -14,6 +14,14 @@ crossing the classical 1987 Razborov–Smolensky $2^{\Omega(\sqrt{n})}$ barrier 
 
 The entire algebraic, Fourier, field-extension, pivot-elimination, Hankel-rank, and combinatorial chain is **machine-checked in Lean 4.14.0** across **9 standalone modules (8,043 lines, zero Mathlib, zero `sorry`, zero custom axioms)**. The sole external published ingredient in the unrestricted quadratic-variety theorem—**Cohen–Moshkovitz (STOC 2021 / *Discrete Analysis* 2022, Theorem 1)** over $\mathbb{F}_4$—is passed transparently as an explicit theorem hypothesis (`hCM`), never as an unproved Lean `axiom`.
 
+<p align="center">
+  <img src="figures/hero_results.png" alt="Empirical Hankel Collapse, F2 to F4 Analytic-Rank Audit, and Crossing the 1987 Barrier" width="100%" />
+</p>
+
+<p align="center">
+  <em><strong>Figure 1.</strong> (A) Empirical Hankel rank collapse of worst-case quadratic varieties vs. $\mathrm{RM}(d, n)$ from $n=8$ to $n=14$ (<code>exp3b</code>, <code>exp3d</code>). (B) Verification of the $\mathbb{F}_2 \hookrightarrow \mathbb{F}_4$ analytic-rank lift across 360 random, sparse, and bilinear quadratic varieties (<code>exp6</code>; max observed ratio $1.293 \le 2.0$, 0 violations). (C) Log-log comparison of circuit lower-bound exponents $\log_2 S$ vs. input size $n$: crossing the 1987 Razborov–Smolensky slope-$1/2$ barrier to slope-$1$ ($2^{\Omega(n)}$).</em>
+</p>
+
 ---
 
 ## Table of Contents
@@ -150,6 +158,14 @@ An **affine $k$-CNF** is a conjunction $\Phi(x) = \bigwedge_{i=1}^M (L_{i,1}(x) 
 ## 4. Result C: Resolution of Conjecture Q for Unrestricted Depth-4 $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_2)$
 
 Why doesn't branching alone solve unrestricted $\Sigma\Pi\Sigma\Pi_2(\mathbb{F}_2)$? Because a quadratic polynomial $Q(x) = \sum_{i=1}^r L_{2i-1}(x) L_{2i}(x)$ can have arbitrarily high Dickson rank $r$, and a dense quadratic variety $V = \{Q_1 = \cdots = Q_t = 0\}$ can hide a large bilinear affine core (discovered empirically in `exp5_core_peeling_and_jacobian.py`). Instead, we pass through the **polarization 3-tensor** $T(\lambda, x, y) = B_{\lambda \cdot Q}(x, y)$ and prove a **structural compression dichotomy** for *every* quadratic variety.
+
+<p align="center">
+  <img src="figures/proof_pipeline.png" alt="Proof Architecture: Sparse vs Dense Compression Pipeline and Lean 4 Audit" width="100%" />
+</p>
+
+<p align="center">
+  <em><strong>Figure 2.</strong> Complete proof architecture of Theorem C.8 (<code>conjecture_q_end_to_end</code>). Every green block is 100% machine-checked in standalone Lean 4; the single blue block is the published Cohen–Moshkovitz (2022, Theorem 1) inequality passed as an explicit hypothesis <code>hCM</code>.</em>
+</p>
 
 ### Step 1 — Polarization Bilinearity
 - **Lemma C.1 (`polar_quadPoly_xor_left`, `polar_quadPoly_xor_right`).** *For every `Q : QuadPoly n`, the polarization $B_Q(x, y) = Q(x \oplus y) \oplus Q(x) \oplus Q(y) \oplus Q(0)$ is symmetric and $\mathbb{F}_2$-bilinear in $(x, y)$. Consequently, for every $\lambda \in \mathbb{F}_2^t$, $B_{\lambda \cdot Q}(x, y) = \bigoplus_{j=1}^t \lambda_j B_{Q_j}(x, y)$ is symmetric and $\mathbb{F}_2$-bilinear.*
